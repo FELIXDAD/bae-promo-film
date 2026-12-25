@@ -1,0 +1,482 @@
+schema_version = 1
+
+[plugin]
+id = "film.screen-camera"
+version = "1.0.0"
+api = "1.0"
+name = "Screen Camera"
+description = "Films a layer as a real LCD monitor: panel stripes, moire, lens, sensor."
+authors = ["BAE film"]
+license = "Apache-2.0"
+
+[[effect]]
+id = "screen-camera"
+name = "Screen Camera"
+category = "Stylize"
+implementation = "wgsl"
+keywords = ["screen", "moire", "camera", "lcd"]
+flags = ["non-param-vary"]
+shader = "shaders/screen_camera.wgsl"
+style = "compute"
+cost = "9"
+
+[effect.roi]
+extent = "layer"
+
+[[effect.param]]
+id = 1
+key = "aim"
+type = "point"
+name = "Aim"
+default = [0.5, 0.5]
+
+[[effect.param]]
+id = 2
+key = "frame_width"
+type = "float"
+name = "Frame Width"
+default = 3840.0
+range = [20.0, 20000.0]
+slider = [100.0, 6000.0]
+precision = 1
+
+[[effect.param]]
+id = 3
+key = "yaw"
+type = "float"
+name = "Yaw"
+default = 0.0
+range = [-85.0, 85.0]
+slider = [-45.0, 45.0]
+precision = 2
+
+[[effect.param]]
+id = 4
+key = "pitch"
+type = "float"
+name = "Pitch"
+default = 0.0
+range = [-85.0, 85.0]
+slider = [-45.0, 45.0]
+precision = 2
+
+[[effect.param]]
+id = 5
+key = "roll"
+type = "float"
+name = "Roll"
+default = 0.0
+range = [-180.0, 180.0]
+slider = [-30.0, 30.0]
+precision = 2
+
+[[effect.param]]
+id = 6
+key = "fov"
+type = "float"
+name = "Field of View"
+default = 32.0
+range = [4.0, 110.0]
+slider = [10.0, 70.0]
+precision = 1
+
+[[effect.param]]
+id = 7
+key = "focus"
+type = "point"
+name = "Focus Point"
+default = [0.5, 0.5]
+
+[[effect.param]]
+id = 8
+key = "focus_shift"
+type = "float"
+name = "Focus Shift"
+default = 0.0
+range = [-90.0, 400.0]
+slider = [-30.0, 30.0]
+precision = 2
+
+[[effect.param]]
+id = 9
+key = "aperture"
+type = "float"
+name = "Aperture"
+default = 220.0
+range = [0.0, 4000.0]
+slider = [0.0, 900.0]
+precision = 1
+
+[[effect.param]]
+id = 10
+key = "shake"
+type = "float"
+name = "Handheld"
+default = 1.0
+range = [0.0, 20.0]
+slider = [0.0, 4.0]
+precision = 2
+
+[[effect.param]]
+id = 11
+key = "smear_x"
+type = "float"
+name = "Smear X"
+default = 0.0
+range = [-6000.0, 6000.0]
+slider = [-300.0, 300.0]
+precision = 1
+
+[[effect.param]]
+id = 12
+key = "smear_y"
+type = "float"
+name = "Smear Y"
+default = 0.0
+range = [-6000.0, 6000.0]
+slider = [-300.0, 300.0]
+precision = 1
+
+[[effect.param]]
+id = 13
+key = "lcd"
+type = "float"
+name = "Panel Pixel"
+default = 1.0
+range = [0.1, 16.0]
+slider = [0.25, 4.0]
+precision = 3
+
+[[effect.param]]
+id = 14
+key = "stripes"
+type = "float"
+name = "Stripes"
+default = 0.62
+range = [0.0, 1.0]
+slider = [0.0, 1.0]
+precision = 2
+
+[[effect.param]]
+id = 15
+key = "moire"
+type = "float"
+name = "Moire"
+default = 0.9
+range = [0.0, 4.0]
+slider = [0.0, 2.0]
+precision = 2
+
+[[effect.param]]
+id = 16
+key = "photosite"
+type = "float"
+name = "Photosite Size"
+default = 0.55
+range = [0.1, 1.5]
+slider = [0.2, 1.0]
+precision = 2
+
+[[effect.param]]
+id = 17
+key = "bayer"
+type = "float"
+name = "Bayer Colour"
+default = 0.8
+range = [0.0, 1.0]
+slider = [0.0, 1.0]
+precision = 2
+
+[[effect.param]]
+id = 18
+key = "screens"
+type = "int"
+name = "Screens"
+default = 1
+range = [1, 2]
+slider = [1, 2]
+
+[[effect.param]]
+id = 19
+key = "gap"
+type = "float"
+name = "Gap"
+default = 90.0
+range = [0.0, 2000.0]
+slider = [0.0, 400.0]
+precision = 1
+
+[[effect.param]]
+id = 20
+key = "bezel"
+type = "float"
+name = "Bezel"
+default = 26.0
+range = [0.0, 400.0]
+slider = [0.0, 100.0]
+precision = 1
+
+[[effect.param]]
+id = 21
+key = "desk"
+type = "float"
+name = "Desk Distance"
+default = 150.0
+range = [0.0, 4000.0]
+slider = [0.0, 800.0]
+precision = 1
+
+[[effect.param]]
+id = 22
+key = "black"
+type = "float"
+name = "Black Level"
+default = 1.0
+range = [0.0, 10.0]
+slider = [0.0, 4.0]
+precision = 2
+
+[[effect.param]]
+id = 23
+key = "glare"
+type = "float"
+name = "Glare"
+default = 3.0
+range = [0.0, 100.0]
+slider = [0.0, 20.0]
+precision = 2
+
+[[effect.param]]
+id = 24
+key = "glare_x"
+type = "float"
+name = "Glare X"
+default = -18.0
+range = [-300.0, 300.0]
+slider = [-100.0, 100.0]
+precision = 1
+
+[[effect.param]]
+id = 25
+key = "glare_y"
+type = "float"
+name = "Glare Y"
+default = -6.0
+range = [-300.0, 300.0]
+slider = [-100.0, 100.0]
+precision = 1
+
+[[effect.param]]
+id = 26
+key = "dust"
+type = "float"
+name = "Dust"
+default = 0.8
+range = [0.0, 10.0]
+slider = [0.0, 3.0]
+precision = 2
+
+[[effect.param]]
+id = 27
+key = "banding"
+type = "float"
+name = "Banding"
+default = 1.6
+range = [0.0, 50.0]
+slider = [0.0, 10.0]
+precision = 2
+
+[[effect.param]]
+id = 28
+key = "exposure"
+type = "float"
+name = "Exposure"
+default = 0.25
+range = [-10.0, 10.0]
+slider = [-3.0, 3.0]
+precision = 2
+
+[[effect.param]]
+id = 29
+key = "glow"
+type = "float"
+name = "Glow"
+default = 1.0
+range = [0.0, 5.0]
+slider = [0.0, 2.0]
+precision = 2
+
+[[effect.param]]
+id = 30
+key = "chroma"
+type = "float"
+name = "Chromatic Aberration"
+default = 0.35
+range = [0.0, 10.0]
+slider = [0.0, 2.0]
+precision = 2
+
+[[effect.param]]
+id = 31
+key = "distortion"
+type = "float"
+name = "Distortion"
+default = 1.2
+range = [-30.0, 30.0]
+slider = [-10.0, 10.0]
+precision = 2
+
+[[effect.param]]
+id = 32
+key = "vignette"
+type = "float"
+name = "Vignette"
+default = 34.0
+range = [0.0, 100.0]
+slider = [0.0, 100.0]
+precision = 1
+
+[[effect.param]]
+id = 33
+key = "grain"
+type = "float"
+name = "Grain"
+default = 16.0
+range = [0.0, 200.0]
+slider = [0.0, 60.0]
+precision = 1
+
+[[effect.texture]]
+name = "lin"
+format = "rgba16f"
+rect = "output"
+
+[[effect.texture]]
+name = "t1"
+format = "rgba16f"
+rect = "output"
+
+[[effect.texture]]
+name = "b1"
+format = "rgba16f"
+rect = "output"
+
+[[effect.texture]]
+name = "t2"
+format = "rgba16f"
+rect = "output"
+
+[[effect.texture]]
+name = "b2"
+format = "rgba16f"
+rect = "output"
+
+[[effect.texture]]
+name = "t3"
+format = "rgba16f"
+rect = "output"
+
+[[effect.texture]]
+name = "b3"
+format = "rgba16f"
+rect = "output"
+
+[[effect.texture]]
+name = "shot"
+format = "rgba16f"
+rect = "output"
+
+[[effect.texture]]
+name = "t4"
+format = "rgba16f"
+rect = "output"
+
+[[effect.texture]]
+name = "v1"
+format = "rgba16f"
+rect = "output"
+
+[[effect.texture]]
+name = "t5"
+format = "rgba16f"
+rect = "output"
+
+[[effect.texture]]
+name = "v2"
+format = "rgba16f"
+rect = "output"
+
+[[effect.texture]]
+name = "t6"
+format = "rgba16f"
+rect = "output"
+
+[[effect.pass]]
+entry = "linear_pass"
+reads = ["input"]
+writes = "lin"
+
+[[effect.pass]]
+entry = "b1x"
+reads = ["lin"]
+writes = "t1"
+
+[[effect.pass]]
+entry = "b1y"
+reads = ["t1"]
+writes = "b1"
+
+[[effect.pass]]
+entry = "b2x"
+reads = ["b1"]
+writes = "t2"
+
+[[effect.pass]]
+entry = "b2y"
+reads = ["t2"]
+writes = "b2"
+
+[[effect.pass]]
+entry = "b3x"
+reads = ["b2"]
+writes = "t3"
+
+[[effect.pass]]
+entry = "b3y"
+reads = ["t3"]
+writes = "b3"
+
+[[effect.pass]]
+entry = "shoot"
+reads = ["input", "lin", "b1", "b2", "b3"]
+writes = "shot"
+
+[[effect.pass]]
+entry = "v1x"
+reads = ["input", "shot"]
+writes = "t4"
+
+[[effect.pass]]
+entry = "v1y"
+reads = ["input", "t4"]
+writes = "v1"
+
+[[effect.pass]]
+entry = "v2x"
+reads = ["input", "v1"]
+writes = "t5"
+
+[[effect.pass]]
+entry = "v2y"
+reads = ["input", "t5"]
+writes = "v2"
+
+[[effect.pass]]
+entry = "v3x"
+reads = ["input", "v2"]
+writes = "t6"
+
+[[effect.pass]]
+entry = "develop"
+reads = ["input", "shot", "v1", "v2", "t6"]
+writes = "output"
