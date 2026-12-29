@@ -1,6 +1,6 @@
 # BAE 宣传片：完整工程
 
-[BAE（betterAfterEffects）](https://github.com/FELIXDAD/betterAfterEffects) 宣传片的工程，4K 60 帧，2 分 41 秒。
+[BAE（BetterEffects）](https://github.com/FELIXDAD/BetterEffects) 宣传片的工程，4K 60 帧，2 分 41 秒。
 
 片子里的动画、合成和镜头模拟都是用 BAE 0.2.4 做的：Claude 写脚本，通过 BAE 的 MCP 接口一步步搭出来，最后也用 BAE 导出。工程没有烘焙，打开就能看到每个关键帧、表达式和效果参数。
 
@@ -12,7 +12,7 @@
 2. 把 `plugins/screen-camera` 放进 BAE 的插件文件夹。不装也能打开，只是拍屏幕的镜头会变回平面画面。
    - Mac：`~/Library/Application Support/BAE/Plug-ins`
    - Windows：`%LOCALAPPDATA%\BAE\Plug-ins`
-3. 用 [BAE 0.2.4](https://github.com/FELIXDAD/betterAfterEffects/releases/tag/v0.2.4) 或更新的版本打开。主合成是“BAE 宣传片”，每一段是一个预合成，按时间排成一条阶梯。
+3. 用 [BAE 0.2.4](https://github.com/FELIXDAD/BetterEffects/releases/tag/v0.2.4) 或更新的版本打开。主合成是“BAE 宣传片”，每一段是一个预合成，按时间排成一条阶梯。
 
 ## 里面有什么
 
@@ -69,13 +69,13 @@ Adobe 的多帧渲染基准工程（Pulse），放大到 4K 60 帧，1033 帧，
 - BAE 在 M6 上是窗口里导出的录屏，一遍；另外三台用命令行，各导三遍取中间，从启动程序算到写完。
 - 5090 测 BAE 前关掉了一个常驻的语音识别程序，它占着约 6 GB 显存。开着它时 BAE 0.2.4 导到四成就停住了，这个问题正在修。
 - 开场的“二十遍”是官方原版 1080p 工程，同一台 Mac mini M6：AE 26.2.1 一遍 294.5 秒，BAE 每遍 13.6 到 14.4 秒。
-- 八个场景的用时见[性能对比](https://github.com/FELIXDAD/betterAfterEffects/blob/main/docs/performance.md)。
+- 八个场景的用时见[性能对比](https://github.com/FELIXDAD/BetterEffects/blob/main/docs/performance.md)。
 
 ## 界面画面哪来的
 
 - **功能演示**：BAE 在后台渲染自己的完整界面，逐帧出 4K，鼠标是后期加的。
 - **三维模型、协作、“地球 Online”和“这条片子自己的工程”**：查看器里的画面是同一个工程里的合成叠上去的。
-- **协作那段是示意**，两个人的操作是动画。功能本身见[协作说明](https://github.com/FELIXDAD/betterAfterEffects/blob/main/docs/user/collab.md)。
+- **协作那段是示意**，两个人的操作是动画。功能本身见[协作说明](https://github.com/FELIXDAD/BetterEffects/blob/main/docs/user/collab.md)。
 - **两台并排和导出**：真实录屏。
 
 ## 许可证
